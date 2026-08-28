@@ -182,19 +182,77 @@ export default function Hero() {
   return (
     <section className="relative overflow-hidden bg-[#FFF9FA]">
 
-      {/* Soft background colour */}
+      {/* =========================================================
+          SOFT BACKGROUND COLOUR
+      ========================================================= */}
+
       <div
         className="pointer-events-none absolute inset-0"
         aria-hidden="true"
       >
         <div className="absolute -left-48 top-20 h-[500px] w-[500px] rounded-full bg-[#F0E6F6] opacity-70 blur-3xl" />
+
         <div className="absolute -right-48 top-[-100px] h-[520px] w-[520px] rounded-full bg-[#EEF4DD] opacity-70 blur-3xl" />
       </div>
 
+
       <Container>
+
+        {/* =======================================================
+            HERO GRID
+        ======================================================= */}
+
         <div className="relative grid items-center lg:min-h-[650px] lg:grid-cols-[0.9fr_1.1fr]">
 
-          {/* HERO COPY */}
+          {/* =====================================================
+              FULL WIDTH LAVENDER WAVE
+              IMPORTANT:
+              This is attached to the ENTIRE GRID, not the image
+              column. It therefore scales with the viewport.
+          ===================================================== */}
+
+          <div
+            className="
+              pointer-events-none
+              absolute
+              bottom-[-24px]
+              left-1/2
+              z-0
+              h-[300px]
+              w-screen
+              -translate-x-1/2
+
+              sm:h-[330px]
+
+              lg:bottom-[-24px]
+              lg:h-[400px]
+            "
+            aria-hidden="true"
+          >
+            <svg
+              viewBox="0 0 1600 500"
+              preserveAspectRatio="none"
+              className="block h-full w-full"
+            >
+              <path
+                d="
+                  M0 300
+                  C180 225 360 185 560 220
+                  C760 255 850 340 1050 320
+                  C1250 300 1370 180 1600 105
+                  L1600 500
+                  L0 500
+                  Z
+                "
+                fill="#D9C4E5"
+              />
+            </svg>
+          </div>
+
+
+          {/* =====================================================
+              HERO COPY
+          ===================================================== */}
 
           <motion.div
             className="relative z-20 py-16 sm:py-20 lg:py-24"
@@ -217,21 +275,28 @@ export default function Hero() {
             </p>
 
             <div className="mt-6">
+
               <h1 className="text-[2.65rem] font-bold leading-[1.02] tracking-[-0.045em] sm:text-5xl lg:text-[4.25rem]">
                 Support that helps
                 <br />
                 you live life to
               </h1>
 
+
               {/* Decorative handwritten phrase */}
+
               <div className="relative mt-1 w-full max-w-[520px]">
+
                 <img
                   src="/images/hero/ainim-hero-decorations.png"
                   alt="the fullest"
                   className="block h-auto w-[min(100%,520px)]"
                 />
+
               </div>
+
             </div>
+
 
             <p className="mt-10 max-w-xl text-base leading-7 text-[#514C55] sm:text-lg sm:leading-8">
               We provide personalised NDIS support that promotes independence,
@@ -239,7 +304,11 @@ export default function Hero() {
               of the way.
             </p>
 
+
+            {/* DESKTOP BUTTONS */}
+
             <div className="mt-8 hidden flex-col gap-3 sm:flex-row lg:flex">
+
               <a
                 href="#services"
                 className="inline-flex min-h-12 items-center justify-center rounded-xl bg-[#572692] px-7 text-sm font-semibold text-white transition hover:bg-[#462078]"
@@ -255,66 +324,40 @@ export default function Hero() {
                 Contact Us
                 <span className="ml-3 text-lg">→</span>
               </a>
+
             </div>
 
           </motion.div>
 
 
-          {/* HERO IMAGE */}
+          {/* =====================================================
+              HERO IMAGE
+          ===================================================== */}
 
-          <div className="relative min-h-[320px] sm:min-h-[400px] lg:min-h-[650px]">
-
-            <div
-              className="pointer-events-none absolute
-                -bottom-[80px] -left-[100%]
-                z-0
-                h-[300px]
-                w-[240%]
-                sm:-bottom-20 sm:-left-[38%] sm:h-[300px] sm:w-[170%]
-                lg:-bottom-24 lg:-left-[100%] lg:h-[400px] lg:w-[250%]"
-              aria-hidden="true"
-            >
-              <svg
-                viewBox="0 0 1200 400"
-                preserveAspectRatio="none"
-                className="h-full w-full"
-              >
-                <path
-                  d="
-                    M0 245
-                    C120 190 245 175 365 205
-                    C500 240 575 300 710 290
-                    C850 280 925 195 1040 135
-                    C1100 105 1150 85 1200 75
-                    L1200 400
-                    L0 400
-                    Z
-                  "
-                  fill="#D9C4E5"
-                />
-              </svg>
-            </div>
-
-            {/* Hero photo stays completely intact */}
+          <div className="relative z-10 min-h-[320px] sm:min-h-[400px] lg:min-h-[650px]">
 
             <div
               className="
-                relative z-10
+                relative
                 min-h-[320px]
                 overflow-hidden
                 rounded-[2rem]
+
                 sm:min-h-[400px]
+
                 lg:min-h-[650px]
                 lg:rounded-none
                 lg:rounded-bl-[7rem]
                 lg:rounded-tl-[5rem]
               "
             >
+
               <img
                 src={heroImage}
                 alt="AINIM Support Services providing personalised support"
                 className="absolute inset-0 h-full w-full object-cover"
               />
+
             </div>
 
           </div>
@@ -322,7 +365,9 @@ export default function Hero() {
         </div>
 
 
-        {/* MOBILE HERO BUTTONS */}
+        {/* =======================================================
+            MOBILE HERO BUTTONS
+        ======================================================= */}
 
         <div className="relative z-30 mt-5 flex flex-col gap-3 lg:hidden">
 
@@ -347,7 +392,9 @@ export default function Hero() {
       </Container>
 
 
-      {/* Botanical decoration */}
+      {/* =========================================================
+          BOTANICAL DECORATION
+      ========================================================= */}
 
       <div
         className="pointer-events-none absolute bottom-[-12px] left-[-8px] hidden text-[#9DBB69] sm:block"
@@ -357,7 +404,9 @@ export default function Hero() {
       </div>
 
 
-      {/* VALUES BAR */}
+      {/* =========================================================
+          VALUES BAR
+      ========================================================= */}
 
       <Container className="relative z-30">
 
@@ -366,28 +415,65 @@ export default function Hero() {
           <div className="grid grid-cols-2 lg:grid-cols-4">
 
             {values.map((value, index) => (
+
               <div
                 key={value.title}
-                className={`flex flex-col items-center gap-3 px-4 py-6 text-center sm:px-6 sm:py-7 lg:flex-row lg:items-center lg:gap-4 lg:px-7 lg:text-left ${
-                  index !== values.length - 1
-                    ? "border-b border-[#E8E1EA]"
-                    : ""
-                } ${
-                  index % 2 === 0
-                    ? "border-r border-[#E8E1EA] lg:border-r"
-                    : ""
-                } lg:border-b-0 max-sm:border-r-0`}
+                className={`
+                  flex
+                  flex-col
+                  items-center
+                  gap-3
+                  px-4
+                  py-6
+                  text-center
+
+                  sm:px-6
+                  sm:py-7
+
+                  lg:flex-row
+                  lg:items-center
+                  lg:gap-4
+                  lg:px-7
+                  lg:text-left
+
+                  ${
+                    index !== values.length - 1
+                      ? "border-b border-[#E8E1EA]"
+                      : ""
+                  }
+
+                  ${
+                    index % 2 === 0
+                      ? "border-r border-[#E8E1EA] lg:border-r"
+                      : ""
+                  }
+
+                  lg:border-b-0
+
+                  max-sm:border-r-0
+                `}
               >
 
                 <div
-                  className={`flex h-12 w-12 shrink-0 items-center justify-center rounded-full ${
-                    value.colour === "purple"
-                      ? "bg-[#F0E7F6] text-[#6D3B99]"
-                      : "bg-[#EEF5DE] text-[#67962F]"
-                  }`}
+                  className={`
+                    flex
+                    h-12
+                    w-12
+                    shrink-0
+                    items-center
+                    justify-center
+                    rounded-full
+
+                    ${
+                      value.colour === "purple"
+                        ? "bg-[#F0E7F6] text-[#6D3B99]"
+                        : "bg-[#EEF5DE] text-[#67962F]"
+                    }
+                  `}
                 >
                   {value.icon}
                 </div>
+
 
                 <div>
 
@@ -402,6 +488,7 @@ export default function Hero() {
                 </div>
 
               </div>
+
             ))}
 
           </div>
@@ -410,6 +497,10 @@ export default function Hero() {
 
       </Container>
 
+
+      {/* =========================================================
+          BOTTOM BREATHING SPACE
+      ========================================================= */}
 
       <div className="h-24 bg-[#FFF9FA]" />
 
