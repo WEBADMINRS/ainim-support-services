@@ -17,6 +17,9 @@ export default function Contact() {
     phone: "",
     organisation: "",
     participantName: "",
+    participantDob: "",
+    ndisNumber: "",
+    diagnosis: "",
     serviceRequired: "",
     message: "",
   });
@@ -72,6 +75,9 @@ export default function Contact() {
       form.append("phone", formData.phone);
       form.append("organisation", formData.organisation);
       form.append("participantName", formData.participantName);
+      form.append("participantDob", formData.participantDob);
+      form.append("ndisNumber", formData.ndisNumber);
+      form.append("diagnosis", formData.diagnosis);
       form.append("serviceRequired", formData.serviceRequired);
       form.append("message", formData.message);
 
@@ -95,6 +101,9 @@ export default function Contact() {
         phone: "",
         organisation: "",
         participantName: "",
+        participantDob: "",
+        ndisNumber: "",
+        diagnosis: "",
         serviceRequired: "",
         message: "",
       });
@@ -148,7 +157,6 @@ export default function Contact() {
 
               </div>
 
-
               {/* RIGHT */}
 
               <div className="relative">
@@ -184,7 +192,6 @@ export default function Contact() {
 
         </Reveal>
       </section>
-
 
       {/* =========================================================
           02. SEND AN ENQUIRY
@@ -227,7 +234,6 @@ export default function Contact() {
                 </p>
 
               </div>
-
 
               {/* FORM */}
 
@@ -291,7 +297,6 @@ export default function Contact() {
 
                 </div>
 
-
                 {/* SUCCESS */}
 
                 {status === "success" && (
@@ -301,7 +306,6 @@ export default function Contact() {
                   </div>
                 )}
 
-
                 {/* ERROR */}
 
                 {status === "error" && (
@@ -310,7 +314,6 @@ export default function Contact() {
                     try again.
                   </div>
                 )}
-
 
                 <form
                   noValidate
@@ -342,7 +345,6 @@ export default function Contact() {
 
                     </div>
 
-
                     <div>
 
                       <label
@@ -364,7 +366,6 @@ export default function Contact() {
                     </div>
 
                   </div>
-
 
                   {/* EMAIL */}
 
@@ -388,7 +389,6 @@ export default function Contact() {
 
                   </div>
 
-
                   {/* PHONE */}
 
                   <div>
@@ -411,11 +411,12 @@ export default function Contact() {
 
                   </div>
 
-
                   {/* REFERRAL FIELDS */}
 
                   {type === "referral" && (
                     <>
+
+                      {/* ORGANISATION */}
 
                       <div>
 
@@ -437,6 +438,7 @@ export default function Contact() {
 
                       </div>
 
+                      {/* PARTICIPANT NAME */}
 
                       <div>
 
@@ -458,6 +460,77 @@ export default function Contact() {
 
                       </div>
 
+                      {/* DATE OF BIRTH + NDIS NUMBER */}
+
+                      <div className="grid gap-5 sm:grid-cols-2">
+
+                        <div>
+
+                          <label
+                            htmlFor="participantDob"
+                            className="text-sm font-bold text-[#29272D]"
+                          >
+                            Date of birth
+                          </label>
+
+                          <input
+                            id="participantDob"
+                            name="participantDob"
+                            type="date"
+                            value={formData.participantDob}
+                            onChange={handleChange}
+                            className="mt-2 h-12 w-full rounded-xl border border-[#DDD4E1] bg-[#FFF9FA] px-4 text-sm text-[#29272D] outline-none transition focus:border-[#7A4CA8] focus:ring-2 focus:ring-[#E9DDF0]"
+                          />
+
+                        </div>
+
+                        <div>
+
+                          <label
+                            htmlFor="ndisNumber"
+                            className="text-sm font-bold text-[#29272D]"
+                          >
+                            NDIS number
+                          </label>
+
+                          <input
+                            id="ndisNumber"
+                            name="ndisNumber"
+                            type="text"
+                            value={formData.ndisNumber}
+                            onChange={handleChange}
+                            placeholder="NDIS number"
+                            className="mt-2 h-12 w-full rounded-xl border border-[#DDD4E1] bg-[#FFF9FA] px-4 text-sm text-[#29272D] outline-none transition placeholder:text-[#938C96] focus:border-[#7A4CA8] focus:ring-2 focus:ring-[#E9DDF0]"
+                          />
+
+                        </div>
+
+                      </div>
+
+                      {/* DIAGNOSIS */}
+
+                      <div>
+
+                        <label
+                          htmlFor="diagnosis"
+                          className="text-sm font-bold text-[#29272D]"
+                        >
+                          Diagnosis
+                        </label>
+
+                        <textarea
+                          id="diagnosis"
+                          name="diagnosis"
+                          value={formData.diagnosis}
+                          onChange={handleChange}
+                          rows={3}
+                          placeholder="Primary diagnosis or relevant information"
+                          className="mt-2 w-full resize-none rounded-xl border border-[#DDD4E1] bg-[#FFF9FA] px-4 py-3 text-sm leading-6 text-[#29272D] outline-none transition placeholder:text-[#938C96] focus:border-[#7A4CA8] focus:ring-2 focus:ring-[#E9DDF0]"
+                        />
+
+                      </div>
+
+                      {/* SERVICE REQUIRED */}
 
                       <div>
 
@@ -482,7 +555,6 @@ export default function Contact() {
                     </>
                   )}
 
-
                   {/* MESSAGE */}
 
                   <div>
@@ -506,7 +578,6 @@ export default function Contact() {
                     />
 
                   </div>
-
 
                   {/* SUBMIT */}
 
@@ -536,7 +607,6 @@ export default function Contact() {
 
         </Reveal>
       </section>
-
 
       {/* =========================================================
           03. CONTACT OPTIONS
@@ -573,7 +643,6 @@ export default function Contact() {
                 </h2>
 
               </div>
-
 
               {/* RIGHT */}
 
@@ -626,7 +695,6 @@ export default function Contact() {
 
                 </a>
 
-
                 {/* EMAIL */}
 
                 <a
@@ -677,7 +745,6 @@ export default function Contact() {
 
                 </a>
 
-
                 {/* HOURS */}
 
                 <div className="flex items-center gap-5 rounded-[1.75rem] border border-[#DED1E5] bg-white/55 px-6 py-6 sm:px-8 sm:py-7">
@@ -727,7 +794,6 @@ export default function Contact() {
         </Reveal>
       </section>
 
-
       {/* =========================================================
           04. LOCATIONS
       ========================================================= */}
@@ -757,7 +823,6 @@ export default function Contact() {
 
               </div>
 
-
               {/* RIGHT */}
 
               <div className="grid gap-5 sm:grid-cols-2">
@@ -779,7 +844,6 @@ export default function Contact() {
                   </p>
 
                 </div>
-
 
                 <div className="rounded-[2rem] border border-[#E3D9E7] bg-white p-7 shadow-[0_12px_35px_rgba(63,35,112,0.04)] sm:p-8">
 
@@ -807,7 +871,6 @@ export default function Contact() {
 
         </Reveal>
       </section>
-
 
       {/* =========================================================
           06. FINAL CTA
@@ -859,7 +922,6 @@ export default function Contact() {
                   </p>
 
                 </div>
-
 
                 <a
                   href="tel:1800560694"
