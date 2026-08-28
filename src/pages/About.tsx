@@ -1,6 +1,5 @@
 import Container from "../components/layout/Container";
 import aboutHero from "../assets/about/ainim-about-hero.png";
-import lavenderBlob from "../assets/about/lavender-blob.png";
 import aboutCommitment from "../assets/about/about-commitment.png";
 import Reveal from "../components/Reveal";
 
